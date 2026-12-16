@@ -1,0 +1,77 @@
+.mini-cart {
+  position: relative;
+}
+
+.mini-cart h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.mini-cart-items {
+  position: absolute;
+  top: 80px;
+  right: -30px;
+  z-index: 100;
+
+  width: 360px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+
+  background-color: #fff;
+  color: #222;
+  box-sizing: border-box;
+}
+.mini-cart-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.mini-cart-image {
+  max-width: 70px;
+}
+
+.mini-cart-image img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.mini-cart-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.mini-cart-info p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.mini-cart-info p:first-child {
+  font-weight: 600;
+}
+.mini-cart-toggle {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.mini-cart-toggle sup {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  font-size: 11px;
+
+  font-size: 14px;
+}
+
+.mini-cart-items[hidden] {
+  display: none;
+}

@@ -1,0 +1,14 @@
+.welcome-content {
+  background-color: whitesmoke;
+}
+
+.navbar {
+  display: flex;
+  background-color: black;
+  color: white;
+  height: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px;
+}

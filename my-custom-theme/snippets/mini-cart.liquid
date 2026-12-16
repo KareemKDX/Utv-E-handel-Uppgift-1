@@ -1,0 +1,52 @@
+
+<div class="mini-cart">
+
+
+ <button
+  type="button"
+  class="mini-cart-toggle"
+  aria-expanded="false"
+  aria-controls="mini-cart-items"
+>
+  {% if cart.item_count > 0 %}
+    <sup>{{ cart.item_count }}</sup>
+  {% endif %}
+
+  {{ 'icon-cart.svg' | inline_asset_content }}
+</button>
+ 
+  <div class="mini-cart-items" hidden>
+
+    {% if cart.item_count > 0 %}
+
+      {% for item in cart.items %}
+
+        <div class="mini-cart-item">
+
+          <div class="mini-cart-image">
+            {% if item.image %}
+              {{ item.image | image_url: width: 100 | image_tag }}
+            {% endif %}
+          </div>
+
+          <div class="mini-cart-info">
+            <p>{{ item.product.title }}</p>
+            <p>Quantity: {{ item.quantity }}</p>
+            <p>{{ item.final_line_price | money }}</p>
+           
+          </div>
+  {{ 'cart.remove' | t | link_to: item.url_to_remove }}
+        </div>
+
+      {% endfor %}
+
+    {% else %}
+
+      <p>Your cart is empty.</p>
+
+  {% endif %}
+    
+    <a href="{{ routes.cart_url }}">View cart</a>
+  </div>
+
+</div>
