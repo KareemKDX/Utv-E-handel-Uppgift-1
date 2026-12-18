@@ -1,0 +1,170 @@
+
+{% comment %}
+  Hero banner - Julmumma Store
+{% endcomment %}
+
+<section class="hero-banner">
+  {% if section.settings.image != blank %}
+    <div class="hero-banner__image">
+      {{
+        section.settings.image
+        | image_url: width: 2200
+        | image_tag: loading: 'eager', alt: section.settings.heading
+      }}
+    </div>
+  {% endif %}
+
+  <div class="hero-banner__overlay"></div>
+
+  <div class="hero-banner__content">
+    <span class="hero-banner__eyebrow">
+      {{ section.settings.eyebrow }}
+    </span>
+
+    <h1>{{ section.settings.heading }}</h1>
+
+    <p>{{ section.settings.description }}</p>
+
+    {% if section.settings.button_text != blank and section.settings.button_link != blank %}
+      <a href="{{ section.settings.button_link }}" class="hero-banner__button">
+        {{ section.settings.button_text }}
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+
+  .hero-banner {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #173b2d;
+    color: #f5eddf;
+    text-align: center;
+    padding: 80px 24px;
+  }
+
+  .hero-banner__image {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-banner__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-banner__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(12, 35, 25, 0.62);
+  }
+
+  .hero-banner__content {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+  }
+
+  .hero-banner__eyebrow {
+    display: block;
+    margin-bottom: 20px;
+    color: #d7b98a;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+  }
+
+  .hero-banner h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.05;
+    margin: 0 0 24px;
+    font-weight: 500;
+  }
+
+  .hero-banner p {
+    max-width: 550px;
+    margin: 0 auto 32px;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .hero-banner__button {
+    display: inline-block;
+    padding: 16px 34px;
+    background: #d7b98a;
+    color: #173b2d;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 13px;
+    transition: background 0.2s ease;
+  }
+
+  .hero-banner__button:hover {
+    background: #f5eddf;
+  }
+
+  @media (max-width: 600px) {
+    .hero-banner {
+      min-height: 480px;
+    }
+
+    .hero-banner p {
+      font-size: 16px;
+    }
+  }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "A Scandinavian Christmas Tradition"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A Taste of Christmas"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover our six unique Julmumma flavors and bring a little Christmas magic to your table."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Discover our flavors"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero banner"
+    }
+  ]
+}
+{% endschema %}
