@@ -68,7 +68,7 @@
           "type": "button",
           "name": "t:names.button",
           "settings": {
-            "label": "Shop all",
+            "label": "Köp",
             "link": "shopify://collections/all",
             "open_in_new_tab": false,
             "style_class": "button-custom",
@@ -109,15 +109,15 @@
         "vertical_alignment_flex_direction_column": "flex-end",
         "gap": 24,
         "section_width": "page-width",
-        "section_height": "medium",
+        "section_height": "full-screen",
         "section_height_custom": 50,
         "background_color": "rgba(0,0,0,0)",
         "toggle_overlay": true,
         "overlay_color": "#12121266",
         "overlay_style": "solid",
         "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
+        "blurred_reflection": true,
+        "reflection_opacity": 10,
         "padding-block-start": 100,
         "padding-block-end": 100
       }
@@ -179,7 +179,7 @@
                 "background_color": "#00000026",
                 "corner_radius": 0,
                 "padding-block-start": 0,
-                "padding-block-end": 0,
+                "padding-block-end": 75,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
@@ -189,7 +189,7 @@
               "type": "_product-list-button",
               "name": "t:names.product_list_button",
               "settings": {
-                "label": "View all",
+                "label": "Se alla",
                 "open_in_new_tab": false,
                 "style_class": "link",
                 "custom_button_background": "{{ settings.color_palette.foreground }}",
@@ -315,10 +315,10 @@
         "icons_shape": "none",
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
-        "gap": 54,
+        "gap": 0,
         "background_color": "#000000",
-        "padding-block-start": 92,
-        "padding-block-end": 92
+        "padding-block-start": 100,
+        "padding-block-end": 100
       }
     },
     "media_with_content_Hgi8nJ": {
@@ -427,7 +427,7 @@
                     "letter_spacing": "normal",
                     "case": "none",
                     "wrap": "pretty",
-                    "text_color": "#D31818",
+                    "text_color": "#d31818",
                     "background": false,
                     "background_color": "#00000026",
                     "corner_radius": 0,
@@ -443,7 +443,7 @@
                   "settings": {
                     "text": "<p>Julmumma är en älskad del av den svenska jultraditionen – en smak som för tankarna till gemenskap, värme och långa kvällar tillsammans med familj och vänner.</p><p>Vi ville ta den klassiska julkänslan och ge den en egen twist. Med inspiration från traditionella julsmaker har vi skapat Julmumma – en alkoholfri dryck där klassiskt möter modernt.</p><p>Varje smak är framtagen med omsorg och med ambitionen att erbjuda något som passar julens alla stunder. Oavsett om det är runt middagsbordet, framför brasan eller under en kväll med vänner vill vi att Julmumma ska bidra till den där speciella julkänslan.</p><p><strong>Tradition med en ny smak. Det är Julmumma.</strong></p>",
                     "width": "fit-content",
-                    "max_width": "narrow",
+                    "max_width": "normal",
                     "alignment": "left",
                     "type_preset": "rte",
                     "font": "var(--font-body--family)",
@@ -500,8 +500,8 @@
         "media_position": "left",
         "media_width": "medium",
         "media_height": "60svh",
-        "section_width": "full-width",
-        "extend_media": true,
+        "section_width": "page-width",
+        "extend_media": false,
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 92,
         "padding-block-end": 92

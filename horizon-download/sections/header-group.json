@@ -18,24 +18,24 @@
           "type": "_announcement",
           "name": "t:names.announcement",
           "settings": {
-            "text": "Julkampanj! Fri frakt vid köp av 12 pack eller fler.",
+            "text": "&nbsp;Sprid julglädjen! Vi bjuder på frakten vid köp av 12-pack eller fler.&nbsp;",
             "link": "",
             "font": "var(--font-subheading--family)",
-            "font_size": "0.75rem",
+            "font_size": "1rem",
             "weight": "",
             "letter_spacing": "normal",
             "case": "none",
-            "text_color": ""
+            "text_color": "#D31818"
           },
           "blocks": {}
         },
         "announcement_BxgCk9": {
           "type": "_announcement",
           "settings": {
-            "text": "VÄLKOMMEN",
+            "text": "VÄLKOMMEN!",
             "link": "",
             "font": "var(--font-subheading--family)",
-            "font_size": "0.75rem",
+            "font_size": "1rem",
             "weight": "",
             "letter_spacing": "normal",
             "case": "none",
