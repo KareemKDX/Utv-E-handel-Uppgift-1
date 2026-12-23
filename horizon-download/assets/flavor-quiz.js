@@ -15,7 +15,7 @@ import { Component } from "@theme/component";
 class FlavorQuizComponent extends Component {
   requiredRefs = ["form", "step1", "step2", "resultArea", "results"];
 
-  /** Fråga 1 till Fråga 2. Hide den man inte är på */
+  /** Välj vad som ska visas  */
   nextStep() {
     const { form, step1, step2 } = this.refs;
     const firstRadio = step1.querySelector('input[name="q1"]');

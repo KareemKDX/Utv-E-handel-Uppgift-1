@@ -50,6 +50,7 @@
   }
 
   .quiz-answer {
+    position: relative;
     display: inline-block;
     background: #F5EDDF;
     color: #173B2D;
@@ -76,6 +77,8 @@
   /* Dölj själva radiorondellen men behåll den fokuserbar */
   .quiz-answer input {
     position: absolute;
+    inset: 0;
+    margin: 0;
     opacity: 0;
     width: 1px;
     height: 1px;
