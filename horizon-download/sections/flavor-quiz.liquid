@@ -1,0 +1,92 @@
+<div id="flavor-quiz" class="flavor-quiz">
+  <h2>{{ section.settings.heading }}</h2>
+
+  <div id="quiz-step-1">
+    <h3>{{ section.settings.question_1 }}</h3>
+    <button class="quiz-answer" data-question="1" data-value="a">{{ section.settings.q1_answer_a }}</button>
+    <button class="quiz-answer" data-question="1" data-value="b">{{ section.settings.q1_answer_b }}</button>
+  </div>
+
+  <div id="quiz-step-2" hidden>
+    <h3>{{ section.settings.question_2 }}</h3>
+    <button class="quiz-answer" data-question="2" data-value="a">{{ section.settings.q2_answer_a }}</button>
+    <button class="quiz-answer" data-question="2" data-value="b">{{ section.settings.q2_answer_b }}</button>
+    <button class="quiz-answer" data-question="2" data-value="c">{{ section.settings.q2_answer_c }}</button>
+  </div>
+
+  {% assign keys = 'a-a,a-b,a-c,b-a,b-b,b-c' | split: ',' %}
+  {% for key in keys %}
+    {% assign setting_id = 'product_' | append: key | replace: '-', '_' %}
+    {% assign drink = section.settings[setting_id] %}
+    <div class="quiz-result" data-result="{{ key }}" hidden>
+      {% if drink != blank %}
+        <img src="{{ drink.featured_image | image_url: width: 600 }}" alt="{{ drink.title }}">
+        <h3>Din smak: {{ drink.title }}</h3>
+        <p>{{ drink.price | money }}</p>
+        <a class="button" href="{{ drink.url }}">Se produkten</a>
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  <button id="quiz-restart" hidden>Gör om</button>
+</div>
+
+<script>
+  const quiz = document.getElementById('flavor-quiz');
+  const step1 = document.getElementById('quiz-step-1');
+  const step2 = document.getElementById('quiz-step-2');
+  const restart = document.getElementById('quiz-restart');
+  let answer1 = '';
+
+  quiz.querySelectorAll('.quiz-answer').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (button.dataset.question === '1') {
+        answer1 = button.dataset.value;
+        step1.hidden = true;
+        step2.hidden = false;
+      } else {
+        const key = answer1 + '-' + button.dataset.value;
+        step2.hidden = true;
+        quiz.querySelector('[data-result="' + key + '"]').hidden = false;
+        restart.hidden = false;
+      }
+    });
+  });
+
+  restart.addEventListener('click', () => {
+    quiz.querySelectorAll('.quiz-result').forEach((r) => (r.hidden = true));
+    restart.hidden = true;
+    step1.hidden = false;
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Smakquiz",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Rubrik", "default": "Hitta din favoritsmak" },
+
+    { "type": "header", "content": "Fråga 1" },
+    { "type": "text", "id": "question_1", "label": "Fråga", "default": "Hur vill du ha det?" },
+    { "type": "text", "id": "q1_answer_a", "label": "Svar A", "default": "Sött" },
+    { "type": "text", "id": "q1_answer_b", "label": "Svar B", "default": "Friskt & syrligt" },
+
+    { "type": "header", "content": "Fråga 2" },
+    { "type": "text", "id": "question_2", "label": "Fråga", "default": "Vilken julkänsla?" },
+    { "type": "text", "id": "q2_answer_a", "label": "Svar A", "default": "Klassisk" },
+    { "type": "text", "id": "q2_answer_b", "label": "Svar B", "default": "Kryddig" },
+    { "type": "text", "id": "q2_answer_c", "label": "Svar C", "default": "Fruktig" },
+
+    { "type": "header", "content": "Resultat (fråga 1 + fråga 2)" },
+    { "type": "product", "id": "product_a_a", "label": "A + A" },
+    { "type": "product", "id": "product_a_b", "label": "A + B" },
+    { "type": "product", "id": "product_a_c", "label": "A + C" },
+    { "type": "product", "id": "product_b_a", "label": "B + A" },
+    { "type": "product", "id": "product_b_b", "label": "B + B" },
+    { "type": "product", "id": "product_b_c", "label": "B + C" }
+  ],
+  "presets": [
+    { "name": "Smakquiz" }
+  ]
+}
+{% endschema %}
