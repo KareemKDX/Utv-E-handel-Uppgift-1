@@ -1,64 +1,187 @@
-<div id="flavor-quiz" class="flavor-quiz">
-  <h2>{{ section.settings.heading }}</h2>
+{% comment %}
+  Section contract.
+  Smakquiz: två frågor (A/B och A/B/C) som visar en av sex produkter.
+  Beteendet finns i assets/flavor-quiz.js (<flavor-quiz-component>).
+  @example
+  <!-- Lägg till sektionen "Smakquiz" och välj en produkt för varje kombination -->
+{% endcomment %}
 
-  <div id="quiz-step-1">
-    <h3>{{ section.settings.question_1 }}</h3>
-    <button class="quiz-answer" data-question="1" data-value="a">{{ section.settings.q1_answer_a }}</button>
-    <button class="quiz-answer" data-question="1" data-value="b">{{ section.settings.q1_answer_b }}</button>
+
+
+<script
+  src="{{ 'flavor-quiz.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+<style>
+  .flavor-quiz {
+    display: block;
+    background: #173B2D;
+    color: #F5EDDF;
+    padding: 50px 30px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 800px;
+    margin: 40px auto;
+  }
+
+  .flavor-quiz h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+  }
+
+  .flavor-quiz h3,
+  .flavor-quiz legend {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .flavor-quiz fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .flavor-quiz legend {
+    padding: 0;
+    width: 100%;
+  }
+
+  .quiz-answer {
+    display: inline-block;
+    background: #F5EDDF;
+    color: #173B2D;
+    border: 1px solid #C69A62;
+    padding: 14px 28px;
+    margin: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s ease;
+  }
+
+  .quiz-answer:hover,
+  .quiz-answer:has(input:checked) {
+    background: #C69A62;
+    color: #173B2D;
+  }
+
+  .quiz-answer:has(input:focus-visible) {
+    outline: 2px solid #F5EDDF;
+    outline-offset: 2px;
+  }
+
+  /* Dölj själva radiorondellen men behåll den fokuserbar */
+  .quiz-answer input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .quiz-next,
+  .quiz-restart {
+    display: block;
+    margin: 25px auto 0;
+    padding: 12px 25px;
+    background: transparent;
+    color: #F5EDDF;
+    border: 1px solid #F5EDDF;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .quiz-result img {
+    max-width: 250px;
+    height: auto;
+    border-radius: 10px;
+    margin: 20px auto;
+  }
+
+  .quiz-result h3:focus {
+    outline: none;
+  }
+
+  .quiz-result .button {
+    display: inline-block;
+    margin-top: 15px;
+    background: #C69A62;
+    color: #173B2D;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  .flavor-quiz [hidden] {
+    display: none !important;
+  }
+</style>
+
+<flavor-quiz-component class="flavor-quiz">
+  <h2>{{ section.settings.heading | escape }}</h2>
+
+  <form ref="form" on:submit="/showResult">
+    <fieldset ref="step1">
+      <legend>{{ section.settings.question_1 | escape }}</legend>
+      <label class="quiz-answer">
+        <input type="radio" name="q1" value="a" required>
+        {{ section.settings.q1_answer_a | escape }}
+      </label>
+      <label class="quiz-answer">
+        <input type="radio" name="q1" value="b">
+        {{ section.settings.q1_answer_b | escape }}
+      </label>
+      <button type="button" class="quiz-next" on:click="/nextStep">Nästa</button>
+    </fieldset>
+
+    <fieldset ref="step2" hidden>
+      <legend>{{ section.settings.question_2 | escape }}</legend>
+      <label class="quiz-answer">
+        <input type="radio" name="q2" value="a" required>
+        {{ section.settings.q2_answer_a | escape }}
+      </label>
+      <label class="quiz-answer">
+        <input type="radio" name="q2" value="b">
+        {{ section.settings.q2_answer_b | escape }}
+      </label>
+      <label class="quiz-answer">
+        <input type="radio" name="q2" value="c">
+        {{ section.settings.q2_answer_c | escape }}
+      </label>
+      <button type="submit" class="quiz-next">Visa min smak</button>
+    </fieldset>
+  </form>
+
+  <div ref="resultArea" hidden>
+    {% assign keys = 'a-a,a-b,a-c,b-a,b-b,b-c' | split: ',' %}
+    {% for key in keys %}
+      {% assign setting_id = 'product_' | append: key | replace: '-', '_' %}
+      {% assign drink = section.settings[setting_id] %}
+      <div class="quiz-result" ref="results[]" data-result="{{ key }}" hidden>
+        {% if drink != blank %}
+          {% if drink.featured_image %}
+            {{
+              drink.featured_image
+              | image_url: width: 600
+              | image_tag: widths: '250, 500', sizes: '250px', loading: 'lazy', alt: drink.title
+            }}
+          {% endif %}
+          <h3 tabindex="-1">Din smak: {{ drink.title | escape }}</h3>
+          <p>{{ drink.price | money }}</p>
+          <a class="button" href="{{ drink.url }}">Se produkten</a>
+        {% else %}
+          <h3 tabindex="-1">Ingen produkt vald för den här kombinationen</h3>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <button type="button" class="quiz-restart" on:click="/restart">Gör om</button>
   </div>
-
-  <div id="quiz-step-2" hidden>
-    <h3>{{ section.settings.question_2 }}</h3>
-    <button class="quiz-answer" data-question="2" data-value="a">{{ section.settings.q2_answer_a }}</button>
-    <button class="quiz-answer" data-question="2" data-value="b">{{ section.settings.q2_answer_b }}</button>
-    <button class="quiz-answer" data-question="2" data-value="c">{{ section.settings.q2_answer_c }}</button>
-  </div>
-
-  {% assign keys = 'a-a,a-b,a-c,b-a,b-b,b-c' | split: ',' %}
-  {% for key in keys %}
-    {% assign setting_id = 'product_' | append: key | replace: '-', '_' %}
-    {% assign drink = section.settings[setting_id] %}
-    <div class="quiz-result" data-result="{{ key }}" hidden>
-      {% if drink != blank %}
-        <img src="{{ drink.featured_image | image_url: width: 600 }}" alt="{{ drink.title }}">
-        <h3>Din smak: {{ drink.title }}</h3>
-        <p>{{ drink.price | money }}</p>
-        <a class="button" href="{{ drink.url }}">Se produkten</a>
-      {% endif %}
-    </div>
-  {% endfor %}
-
-  <button id="quiz-restart" hidden>Gör om</button>
-</div>
-
-<script>
-  const quiz = document.getElementById('flavor-quiz');
-  const step1 = document.getElementById('quiz-step-1');
-  const step2 = document.getElementById('quiz-step-2');
-  const restart = document.getElementById('quiz-restart');
-  let answer1 = '';
-
-  quiz.querySelectorAll('.quiz-answer').forEach((button) => {
-    button.addEventListener('click', () => {
-      if (button.dataset.question === '1') {
-        answer1 = button.dataset.value;
-        step1.hidden = true;
-        step2.hidden = false;
-      } else {
-        const key = answer1 + '-' + button.dataset.value;
-        step2.hidden = true;
-        quiz.querySelector('[data-result="' + key + '"]').hidden = false;
-        restart.hidden = false;
-      }
-    });
-  });
-
-  restart.addEventListener('click', () => {
-    quiz.querySelectorAll('.quiz-result').forEach((r) => (r.hidden = true));
-    restart.hidden = true;
-    step1.hidden = false;
-  });
-</script>
+</flavor-quiz-component>
 
 {% schema %}
 {

@@ -1,8 +1,7 @@
-// Hämta basklassen Component från temats egna kod.
 import { Component } from "@theme/component";
 
 /**
- * Autocomplete och typkontroll.
+ * Smakquiz: två frågor, visar en av sex förrenderade produkter.
  *
  * @typedef {object} FlavorQuizRefs
  * @property {HTMLFormElement} form
@@ -13,12 +12,10 @@ import { Component } from "@theme/component";
  *
  * @extends {Component<FlavorQuizRefs>}
  */
-
-// Extends för att funktionen ska kunna ärva från temat
 class FlavorQuizComponent extends Component {
   requiredRefs = ["form", "step1", "step2", "resultArea", "results"];
 
-  //Plocka ut element som behövs från this.ref
+  /** Fråga 1 till Fråga 2. Hide den man inte är på */
   nextStep() {
     const { form, step1, step2 } = this.refs;
     const firstRadio = step1.querySelector('input[name="q1"]');
